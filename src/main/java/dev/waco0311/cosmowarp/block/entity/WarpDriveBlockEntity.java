@@ -405,7 +405,7 @@ public class WarpDriveBlockEntity extends BlockEntity implements MenuProvider {
                 net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, net.minecraft.sounds.SoundSource.BLOCKS,
                 1.0f, 1.0f);
 
-        dev.egg.SubLevelWarper.WarpSubLevel(serverSubLevel, destLevel, destPos);
+        dev.egg.dimensionalsable.SubLevelWarper.warpConnectedSubLevels(serverSubLevel, destLevel, destPos);
 
         // Sound at the arrival point.
         destLevel.playSound(null, target.pos(),

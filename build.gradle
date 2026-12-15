@@ -178,7 +178,7 @@ dependencies {
 
     // Dimensional Sableのdev.egg.SubLevelWarperクラス取得用。Cosmonautics同梱版と同一クラスなので
     // 実行時はCosmonauticsが提供、こちらはコンパイル時の型解決だけに使う
-    compileOnly("maven.modrinth:Iq9c4mLa:LrkdIDoN")
+    compileOnly("maven.modrinth:Iq9c4mLa:qU6WVBqC")
 
     // Veil: Sableのforce-group APIの型がVeil独自のRegistryObjectを使ってるため、
     // コンパイル時だけ必要(実行時はCreate Aeronautics同梱のVeilが既に存在)
