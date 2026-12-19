@@ -1,7 +1,9 @@
 package dev.waco0311.cosmowarp.registry;
 
 import dev.waco0311.cosmowarp.Cosmonauticswarpdrive;
+import dev.waco0311.cosmowarp.block.CreativeDriveBlock;
 import dev.waco0311.cosmowarp.block.CrystalDriverBlock;
+import dev.waco0311.cosmowarp.block.HyperDriveBlock;
 import dev.waco0311.cosmowarp.block.TestDriveBlock;
 import dev.waco0311.cosmowarp.block.WarpDriveBlock;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -44,6 +46,25 @@ public class ModBlocks {
             () -> new TestDriveBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .requiresCorrectToolForDrops()
+                    .strength(5f, 6f)));
+
+    // Creative-only admin/debug tool (see CreativeDriveBlock's class comment): no recipe, and
+    // noLootTable() means it drops nothing when broken -- no loot_table json needed either.
+    public static final DeferredBlock<CreativeDriveBlock> CREATIVE_DRIVE = BLOCKS.register("creative_drive",
+            () -> new CreativeDriveBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .noLootTable()
+                    .strength(5f, 6f)));
+
+    // Hyper Drive (trial): jumps into/out of the 1:100 Hyperspace dimension. See HyperDriveBlock.
+    public static final DeferredBlock<HyperDriveBlock> HYPER_DRIVE = BLOCKS.register("hyper_drive",
+            () -> new HyperDriveBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(HyperDriveBlock::lightFor)
+                    // Detailed model with inset edges: don't let neighbours cull their faces
+                    // against it, or you see through the ground / adjacent blocks.
+                    .noOcclusion()
                     .strength(5f, 6f)));
 
     public static void register(net.neoforged.bus.api.IEventBus modEventBus) {

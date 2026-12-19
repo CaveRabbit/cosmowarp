@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.waco0311.cosmowarp.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "HologramTableRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

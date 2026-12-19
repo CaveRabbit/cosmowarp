@@ -1,6 +1,8 @@
 package dev.waco0311.cosmowarp.network;
 
+import dev.waco0311.cosmowarp.block.entity.CreativeDriveBlockEntity;
 import dev.waco0311.cosmowarp.block.entity.WarpDriveBlockEntity;
+import dev.waco0311.cosmowarp.menu.CreativeDriveMenu;
 import dev.waco0311.cosmowarp.menu.CrystalDriverMenu;
 import dev.waco0311.cosmowarp.menu.WarpDriveMenu;
 import dev.waco0311.cosmowarp.Cosmonauticswarpdrive;
@@ -15,7 +17,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class ModNetworking {
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar(Cosmonauticswarpdrive.MODID).versioned("4");
+        PayloadRegistrar registrar = event.registrar(Cosmonauticswarpdrive.MODID).versioned("8");
 
         registrar.playToServer(WarpDriveSimpleActionPayload.TYPE, WarpDriveSimpleActionPayload.STREAM_CODEC,
                 ModNetworking::handleSimpleAction);
@@ -29,8 +31,22 @@ public class ModNetworking {
         registrar.playToServer(CrystalDriverActionPayload.TYPE, CrystalDriverActionPayload.STREAM_CODEC,
                 ModNetworking::handleCrystalDriverAction);
 
+        registrar.playToServer(CreativeDriveSetTargetPayload.TYPE, CreativeDriveSetTargetPayload.STREAM_CODEC,
+                ModNetworking::handleCreativeDriveSetTarget);
+        registrar.playToServer(CreativeDriveSelectPayload.TYPE, CreativeDriveSelectPayload.STREAM_CODEC,
+                ModNetworking::handleCreativeDriveSelect);
+        registrar.playToServer(CreativeDriveSimpleActionPayload.TYPE, CreativeDriveSimpleActionPayload.STREAM_CODEC,
+                ModNetworking::handleCreativeDriveSimpleAction);
+
+        registrar.playToServer(HyperDriveActionPayload.TYPE, HyperDriveActionPayload.STREAM_CODEC,
+                ModNetworking::handleHyperDriveAction);
+
         registrar.playToClient(WarpEffectPayload.TYPE, WarpEffectPayload.STREAM_CODEC,
                 dev.waco0311.cosmowarp.client.WarpEffectClient::handle);
+        registrar.playToClient(HyperFxPayload.TYPE, HyperFxPayload.STREAM_CODEC,
+                dev.waco0311.cosmowarp.client.HyperFxClient::handle);
+        registrar.playToClient(HyperNavPayload.TYPE, HyperNavPayload.STREAM_CODEC,
+                dev.waco0311.cosmowarp.client.HyperFxClient::handleNav);
     }
 
     /**
@@ -44,6 +60,14 @@ public class ModNetworking {
      */
     public static void broadcastWarpEffectToPlayers(java.util.List<ServerPlayer> players, net.minecraft.core.BlockPos sourceKey, boolean active) {
         WarpEffectPayload payload = new WarpEffectPayload(sourceKey, active);
+        for (ServerPlayer player : players) {
+            PacketDistributor.sendToPlayer(player, payload);
+        }
+    }
+
+    /** Sends one Hyper Drive screen-effect packet to exactly the given players. */
+    public static void sendHyperFx(java.util.List<ServerPlayer> players, BlockPos sourceKey, int phase, int ticks) {
+        HyperFxPayload payload = new HyperFxPayload(sourceKey, phase, ticks);
         for (ServerPlayer player : players) {
             PacketDistributor.sendToPlayer(player, payload);
         }
@@ -120,6 +144,66 @@ public class ModNetworking {
             switch (payload.action()) {
                 case COPY -> menu.blockEntity.copyToTarget();
                 case DELETE -> menu.blockEntity.deleteFromSource();
+            }
+        });
+    }
+
+    private static void handleCreativeDriveSetTarget(CreativeDriveSetTargetPayload payload, net.neoforged.neoforge.network.handling.IPayloadContext context) {
+        context.enqueueWork(() -> {
+            ServerPlayer player = (ServerPlayer) context.player();
+            if (player.containerMenu instanceof CreativeDriveMenu menu) {
+                menu.blockEntity.setTarget(payload.dimension(), payload.pos());
+            }
+        });
+    }
+
+    private static void handleCreativeDriveSelect(CreativeDriveSelectPayload payload, net.neoforged.neoforge.network.handling.IPayloadContext context) {
+        context.enqueueWork(() -> {
+            ServerPlayer player = (ServerPlayer) context.player();
+            if (player.containerMenu instanceof CreativeDriveMenu menu) {
+                menu.blockEntity.selectSavedPoint(payload.id());
+            }
+        });
+    }
+
+    private static void handleCreativeDriveSimpleAction(CreativeDriveSimpleActionPayload payload, net.neoforged.neoforge.network.handling.IPayloadContext context) {
+        context.enqueueWork(() -> {
+            ServerPlayer player = (ServerPlayer) context.player();
+            if (!(player.containerMenu instanceof CreativeDriveMenu menu)) return;
+            CreativeDriveBlockEntity creativeDrive = menu.blockEntity;
+
+            switch (payload.action()) {
+                case SAVE -> creativeDrive.saveCurrentTarget();
+                case GO -> {
+                    CreativeDriveBlockEntity.GoResult result = creativeDrive.go(player);
+                    if (result == CreativeDriveBlockEntity.GoResult.SUCCESS) {
+                        player.displayClientMessage(Component.translatable("message.cosmowarp.creative_go_success"), true);
+                    } else {
+                        player.displayClientMessage(
+                                Component.translatable("message.cosmowarp.creative_go_failed." + result.name().toLowerCase()), true);
+                    }
+                }
+            }
+        });
+    }
+
+    private static void handleHyperDriveAction(HyperDriveActionPayload payload, net.neoforged.neoforge.network.handling.IPayloadContext context) {
+        context.enqueueWork(() -> {
+            ServerPlayer player = (ServerPlayer) context.player();
+            if (!(player.containerMenu instanceof dev.waco0311.cosmowarp.menu.HyperDriveMenu menu)) return;
+            if (payload.action() == HyperDriveActionPayload.JUMP) {
+                dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity drive = menu.blockEntity;
+                dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity.JumpResult r = drive.beginJump();
+                if (r == dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity.JumpResult.COOLDOWN
+                        || r == dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity.JumpResult.ALREADY_CHARGING) {
+                    player.displayClientMessage(drive.statusMessage(), true);
+                } else {
+                    player.displayClientMessage(Component.translatable("message.cosmowarp.hyper." + r.name().toLowerCase()), true);
+                }
+                if (r == dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity.JumpResult.CHARGING_ENTER
+                        || r == dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity.JumpResult.CHARGING_EXIT) {
+                    player.closeContainer();
+                }
             }
         });
     }

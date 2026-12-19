@@ -223,6 +223,12 @@ public class WarpDriveBlockEntity extends BlockEntity implements MenuProvider {
                 .orElse(null);
         if (target == null) return WarpResult.NO_POINT_SELECTED;
 
+        if (!Config.WARP_DRIVE_IN_HYPERSPACE.get()
+                && (dev.waco0311.cosmowarp.world.ModDimensions.isHyperspace(level.dimension())
+                    || dev.waco0311.cosmowarp.world.ModDimensions.isHyperspace(target.dimension()))) {
+            return WarpResult.HYPERSPACE_BLOCKED;
+        }
+
         if (!hasEnoughPower()) return WarpResult.NOT_ENOUGH_POWER;
 
         if (findServerSubLevel() == null) return WarpResult.NOT_PHYSICALIZED;
@@ -405,7 +411,7 @@ public class WarpDriveBlockEntity extends BlockEntity implements MenuProvider {
                 net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, net.minecraft.sounds.SoundSource.BLOCKS,
                 1.0f, 1.0f);
 
-        dev.egg.SubLevelWarper.WarpSubLevel(serverSubLevel, destLevel, destPos);
+        dev.waco0311.cosmowarp.util.SafeWarp.warp(serverSubLevel, destLevel, destPos);
 
         // Sound at the arrival point.
         destLevel.playSound(null, target.pos(),
@@ -431,7 +437,8 @@ public class WarpDriveBlockEntity extends BlockEntity implements MenuProvider {
         NOT_PHYSICALIZED,
         INVALID_DESTINATION,
         ALREADY_CHARGING,
-        NOT_A_WARP_CRYSTAL
+        NOT_A_WARP_CRYSTAL,
+        HYPERSPACE_BLOCKED
     }
 
     @Override

@@ -37,18 +37,24 @@ public class CrystalDriverMenu extends AbstractContainerMenu {
         }
         this.blockEntity = driver;
 
-        // Both slots accept a Warp Crystal or a Memory Card -- either can be a copy source or
-        // target, since the underlying WarpPoint list data works identically for both item types.
+        // Both slots accept a Warp Crystal, a Memory Card, or a Creative Memory Card -- any of
+        // them can be a copy source or target, since the underlying WarpPoint list data works
+        // identically for all three item types. Creative Memory Card is accepted here purely so
+        // its saved locations can be deleted (CreativeDriveBlockEntity has no delete UI of its
+        // own -- see that class's comment); copying between it and a real Warp Crystal still
+        // works mechanically but isn't a sanctioned workflow.
         addSlot(new SlotItemHandler(blockEntity.getSlots(), 0, SOURCE_SLOT_X, SOURCE_SLOT_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(ModItems.WARP_CRYSTAL.get()) || stack.is(ModItems.MEMORY_CARD.get());
+                return stack.is(ModItems.WARP_CRYSTAL.get()) || stack.is(ModItems.MEMORY_CARD.get())
+                        || stack.is(ModItems.CREATIVE_MEMORY_CARD.get());
             }
         });
         addSlot(new SlotItemHandler(blockEntity.getSlots(), 1, TARGET_SLOT_X, TARGET_SLOT_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(ModItems.WARP_CRYSTAL.get()) || stack.is(ModItems.MEMORY_CARD.get());
+                return stack.is(ModItems.WARP_CRYSTAL.get()) || stack.is(ModItems.MEMORY_CARD.get())
+                        || stack.is(ModItems.CREATIVE_MEMORY_CARD.get());
             }
         });
 
@@ -75,7 +81,8 @@ public class CrystalDriverMenu extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else {
-                if (stackInSlot.is(ModItems.WARP_CRYSTAL.get()) || stackInSlot.is(ModItems.MEMORY_CARD.get())) {
+                if (stackInSlot.is(ModItems.WARP_CRYSTAL.get()) || stackInSlot.is(ModItems.MEMORY_CARD.get())
+                        || stackInSlot.is(ModItems.CREATIVE_MEMORY_CARD.get())) {
                     if (!moveItemStackTo(stackInSlot, 0, 2, false)) {
                         return ItemStack.EMPTY;
                     }

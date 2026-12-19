@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "PWP",
+    "MTM"
+  ],
+  "key": {
+    "M": { "item": "cosmowarp:moon_crystal" },
+    "E": { "item": "minecraft:ender_eye" },
+    "P": { "item": "create:precision_mechanism" },
+    "W": { "item": "cosmowarp:warp_drive" },
+    "T": { "item": "rocketnautics:titanium_casing" }
+  },
+  "result": {
+    "id": "cosmowarp:hyper_drive",
+    "count": 1
+  }
+}

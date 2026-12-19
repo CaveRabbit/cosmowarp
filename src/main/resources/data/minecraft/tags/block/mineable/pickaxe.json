@@ -2,6 +2,7 @@
   "values": [
     "cosmowarp:moon_crystal_ore",
     "cosmowarp:warp_drive",
-    "cosmowarp:crystal_driver"
+    "cosmowarp:crystal_driver",
+    "cosmowarp:hyper_drive"
   ]
 }

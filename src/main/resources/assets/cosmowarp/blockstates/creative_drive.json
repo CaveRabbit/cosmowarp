@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "cosmowarp:block/creative_drive" },
+    "facing=south": { "model": "cosmowarp:block/creative_drive", "y": 180 },
+    "facing=west":  { "model": "cosmowarp:block/creative_drive", "y": 270 },
+    "facing=east":  { "model": "cosmowarp:block/creative_drive", "y": 90 }
+  }
+}

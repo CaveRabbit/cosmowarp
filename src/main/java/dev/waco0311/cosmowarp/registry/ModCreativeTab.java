@@ -26,6 +26,12 @@ public class ModCreativeTab {
                         output.accept(ModItems.WARP_DRIVE.get());
                         output.accept(ModItems.CRYSTAL_DRIVER.get());
                         output.accept(ModItems.MEMORY_CARD.get());
+                        // Creative-only tools -- obtainable from this tab (hence "creative mode
+                        // only"), no crafting recipe. Test Drive stays /give-only on purpose (see
+                        // ModBlocks.TEST_DRIVE); these two are a finished feature, not WIP.
+                        output.accept(ModItems.HYPER_DRIVE.get()); // trial
+                        output.accept(ModItems.CREATIVE_DRIVE.get());
+                        output.accept(ModItems.CREATIVE_MEMORY_CARD.get());
                     }).build());
 
     public static void register(net.neoforged.bus.api.IEventBus modEventBus) {

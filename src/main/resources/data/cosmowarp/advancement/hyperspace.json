@@ -1,0 +1,37 @@
+{
+  "parent": "cosmowarp:first_jump",
+  "display": {
+    "icon": {
+      "id": "cosmowarp:hyper_drive"
+    },
+    "title": {
+      "translate": "advancements.cosmowarp.hyperspace.title"
+    },
+    "description": {
+      "translate": "advancements.cosmowarp.hyperspace.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "entered_hyperspace": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "cosmowarp:hyperspace"
+      }
+    },
+    "entered_deep_hyperspace": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "cosmowarp:hyperspace_deep"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered_hyperspace",
+      "entered_deep_hyperspace"
+    ]
+  ]
+}

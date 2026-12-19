@@ -2,6 +2,7 @@ package dev.waco0311.cosmowarp;
 
 import dev.waco0311.cosmowarp.client.render.HyperspaceGLRenderer;
 import dev.waco0311.cosmowarp.client.render.WarpDriveBlockEntityRenderer;
+import dev.waco0311.cosmowarp.client.screen.CreativeDriveScreen;
 import dev.waco0311.cosmowarp.client.screen.CrystalDriverScreen;
 import dev.waco0311.cosmowarp.client.screen.WarpDriveScreen;
 import dev.waco0311.cosmowarp.registry.ModBlockEntities;
@@ -34,6 +35,7 @@ public class CosmonauticswarpdriveClient {
         // RenderLevelStageEvent fires on the game bus (NeoForge.EVENT_BUS), not the mod bus this
         // class's @EventBusSubscriber defaults to, so it's registered explicitly here.
         NeoForge.EVENT_BUS.addListener(this::onRenderLevelStage);
+        dev.waco0311.cosmowarp.client.HyperFxClient.register();
     }
 
     private void onRenderLevelStage(RenderLevelStageEvent event) {
@@ -53,6 +55,8 @@ public class CosmonauticswarpdriveClient {
     static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.WARP_DRIVE_MENU.get(), WarpDriveScreen::new);
         event.register(ModMenuTypes.CRYSTAL_DRIVER_MENU.get(), CrystalDriverScreen::new);
+        event.register(ModMenuTypes.CREATIVE_DRIVE_MENU.get(), CreativeDriveScreen::new);
+        event.register(ModMenuTypes.HYPER_DRIVE_MENU.get(), dev.waco0311.cosmowarp.client.screen.HyperDriveScreen::new);
     }
 
     @SubscribeEvent

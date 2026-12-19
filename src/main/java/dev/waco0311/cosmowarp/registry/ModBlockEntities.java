@@ -1,7 +1,9 @@
 package dev.waco0311.cosmowarp.registry;
 
 import dev.waco0311.cosmowarp.Cosmonauticswarpdrive;
+import dev.waco0311.cosmowarp.block.entity.CreativeDriveBlockEntity;
 import dev.waco0311.cosmowarp.block.entity.CrystalDriverBlockEntity;
+import dev.waco0311.cosmowarp.block.entity.HyperDriveBlockEntity;
 import dev.waco0311.cosmowarp.block.entity.TestDriveBlockEntity;
 import dev.waco0311.cosmowarp.block.entity.WarpDriveBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -28,6 +30,16 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("test_drive", () -> new BlockEntityType<>(
                     (pos, state) -> new TestDriveBlockEntity(ModBlockEntities.TEST_DRIVE.get(), pos, state),
                     java.util.Set.of(ModBlocks.TEST_DRIVE.get()), null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeDriveBlockEntity>> CREATIVE_DRIVE =
+            BLOCK_ENTITIES.register("creative_drive", () -> new BlockEntityType<>(
+                    (pos, state) -> new CreativeDriveBlockEntity(ModBlockEntities.CREATIVE_DRIVE.get(), pos, state),
+                    java.util.Set.of(ModBlocks.CREATIVE_DRIVE.get()), null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HyperDriveBlockEntity>> HYPER_DRIVE =
+            BLOCK_ENTITIES.register("hyper_drive", () -> new BlockEntityType<>(
+                    (pos, state) -> new HyperDriveBlockEntity(ModBlockEntities.HYPER_DRIVE.get(), pos, state),
+                    java.util.Set.of(ModBlocks.HYPER_DRIVE.get()), null));
 
     public static void register(net.neoforged.bus.api.IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

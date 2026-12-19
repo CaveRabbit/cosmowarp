@@ -1,6 +1,7 @@
 {
   "values": [
     "cosmowarp:warp_drive",
-    "cosmowarp:crystal_driver"
+    "cosmowarp:crystal_driver",
+    "cosmowarp:hyper_drive"
   ]
 }

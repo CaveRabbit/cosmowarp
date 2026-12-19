@@ -1,6 +1,7 @@
 package dev.waco0311.cosmowarp.registry;
 
 import dev.waco0311.cosmowarp.Cosmonauticswarpdrive;
+import dev.waco0311.cosmowarp.item.CreativeMemoryCardItem;
 import dev.waco0311.cosmowarp.item.WarpCrystalItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -37,6 +38,11 @@ public class ModItems {
     // exist at all for /give or JEI to find it -- registering the block alone doesn't do this.
     public static final DeferredItem<BlockItem> TEST_DRIVE = ITEMS.registerSimpleBlockItem(ModBlocks.TEST_DRIVE);
 
+    // Creative-only, no-cost, no-charge-up warp-to-anywhere block -- see CreativeDriveBlock.
+    public static final DeferredItem<BlockItem> CREATIVE_DRIVE = ITEMS.registerSimpleBlockItem(ModBlocks.CREATIVE_DRIVE);
+
+    public static final DeferredItem<BlockItem> HYPER_DRIVE = ITEMS.registerSimpleBlockItem(ModBlocks.HYPER_DRIVE);
+
     public static void register(net.neoforged.bus.api.IEventBus modEventBus) {
         ITEMS.register(modEventBus);
     }
@@ -44,4 +50,9 @@ public class ModItems {
     // trigger a warp. See MemoryCardItem + WarpDriveBlockEntity#beginWarp().
     public static final DeferredItem<MemoryCardItem> MEMORY_CARD = ITEMS.register("memory_card",
             () -> new MemoryCardItem(new Item.Properties().stacksTo(1)));
+
+    // Creative-only bookmark list for Creative Drive -- no recipe, no capacity cap. See
+    // CreativeMemoryCardItem + CreativeDriveBlockEntity.
+    public static final DeferredItem<CreativeMemoryCardItem> CREATIVE_MEMORY_CARD = ITEMS.register("creative_memory_card",
+            () -> new CreativeMemoryCardItem(new Item.Properties().stacksTo(1)));
 }

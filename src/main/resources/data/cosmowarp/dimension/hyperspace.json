@@ -1,0 +1,15 @@
+{
+  "type": "cosmowarp:hyperspace",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "cosmowarp:hyperspace",
+      "layers": [
+        { "block": "minecraft:air", "height": 1 }
+      ],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

@@ -26,6 +26,37 @@ public class WarpEffectClient {
     private static final Set<BlockPos> activeSources = ConcurrentHashMap.newKeySet();
     private static long effectStartNanos = -1L;
 
+    // Hyper Drive sources: started with an explicit length (HyperFxClient) and auto-expire a few
+    // seconds after it, so a lost STOP can never leave the shader on.
+    private static final java.util.Map<BlockPos, Long> expiries = new ConcurrentHashMap<>();
+    private static float totalSecondsOverride = -1f;
+
+    public static void startTimed(BlockPos pos, int ticks) {
+        boolean wasEmpty = activeSources.isEmpty();
+        float secs = Math.max(0.05f, ticks / 20f);
+        activeSources.add(pos);
+        expiries.put(pos, System.nanoTime() + (long) ((secs + 3f) * 1_000_000_000L));
+        totalSecondsOverride = secs;
+        if (wasEmpty) effectStartNanos = System.nanoTime();
+    }
+
+    public static void stop(BlockPos pos) {
+        activeSources.remove(pos);
+        expiries.remove(pos);
+        if (activeSources.isEmpty()) {
+            effectStartNanos = -1L;
+            totalSecondsOverride = -1f;
+        }
+    }
+
+    private static void purgeExpired() {
+        if (expiries.isEmpty()) return;
+        long now = System.nanoTime();
+        for (java.util.Map.Entry<BlockPos, Long> e : expiries.entrySet()) {
+            if (now > e.getValue()) stop(e.getKey());
+        }
+    }
+
     public static void handle(WarpEffectPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             boolean wasEmpty = activeSources.isEmpty();
@@ -33,6 +64,7 @@ public class WarpEffectClient {
                 activeSources.add(payload.sourcePos());
                 if (wasEmpty) {
                     effectStartNanos = System.nanoTime();
+                    totalSecondsOverride = -1f;
                 }
             } else {
                 activeSources.remove(payload.sourcePos());
@@ -44,6 +76,7 @@ public class WarpEffectClient {
     }
 
     public static boolean isActive() {
+        purgeExpired();
         return !activeSources.isEmpty();
     }
 
@@ -51,7 +84,9 @@ public class WarpEffectClient {
     public static float getChargeProgress() {
         if (effectStartNanos < 0) return 0f;
         float elapsedSeconds = (System.nanoTime() - effectStartNanos) / 1_000_000_000f;
-        float totalSeconds = Math.max(0.05f, Config.WARP_CHARGE_TICKS.get() / 20f);
+        float totalSeconds = totalSecondsOverride > 0
+                ? totalSecondsOverride
+                : Math.max(0.05f, Config.WARP_CHARGE_TICKS.get() / 20f);
         return Math.min(1f, elapsedSeconds / totalSeconds);
     }
 
@@ -62,7 +97,9 @@ public class WarpEffectClient {
      */
     public static void clear() {
         activeSources.clear();
+        expiries.clear();
         effectStartNanos = -1L;
+        totalSecondsOverride = -1f;
     }
 
     /**

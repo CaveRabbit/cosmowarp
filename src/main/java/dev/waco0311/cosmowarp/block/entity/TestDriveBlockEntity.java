@@ -186,7 +186,7 @@ public class TestDriveBlockEntity extends BlockEntity implements BlockEntitySubL
         // Same-dimension jump, same warp mechanism the Warp Drive uses -- reuses the existing
         // hyperspace screen effect automatically since that's driven by WarpDriveBlockEntity's
         // sibling machinery, not anything specific to how the destination was chosen.
-        dev.egg.SubLevelWarper.WarpSubLevel(subLevel, serverLevel, destPos);
+        dev.waco0311.cosmowarp.util.SafeWarp.warp(subLevel, serverLevel, destPos);
 
         serverLevel.playSound(null, BlockPos.containing(destPos.x, destPos.y, destPos.z),
                 SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0f, 1.0f);

@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "exit=false,facing=north,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_violet_idle"
+    },
+    "exit=true,facing=north,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_cyan_idle"
+    },
+    "exit=false,facing=north,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_violet_charging"
+    },
+    "exit=true,facing=north,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_cyan_charging"
+    },
+    "exit=false,facing=north,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_violet_cooldown"
+    },
+    "exit=true,facing=north,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_cyan_cooldown"
+    },
+    "exit=false,facing=east,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_violet_idle",
+      "y": 90
+    },
+    "exit=true,facing=east,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_cyan_idle",
+      "y": 90
+    },
+    "exit=false,facing=east,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_violet_charging",
+      "y": 90
+    },
+    "exit=true,facing=east,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_cyan_charging",
+      "y": 90
+    },
+    "exit=false,facing=east,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_violet_cooldown",
+      "y": 90
+    },
+    "exit=true,facing=east,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_cyan_cooldown",
+      "y": 90
+    },
+    "exit=false,facing=south,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_violet_idle",
+      "y": 180
+    },
+    "exit=true,facing=south,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_cyan_idle",
+      "y": 180
+    },
+    "exit=false,facing=south,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_violet_charging",
+      "y": 180
+    },
+    "exit=true,facing=south,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_cyan_charging",
+      "y": 180
+    },
+    "exit=false,facing=south,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_violet_cooldown",
+      "y": 180
+    },
+    "exit=true,facing=south,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_cyan_cooldown",
+      "y": 180
+    },
+    "exit=false,facing=west,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_violet_idle",
+      "y": 270
+    },
+    "exit=true,facing=west,phase=idle": {
+      "model": "cosmowarp:block/hyper_drive_cyan_idle",
+      "y": 270
+    },
+    "exit=false,facing=west,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_violet_charging",
+      "y": 270
+    },
+    "exit=true,facing=west,phase=charging": {
+      "model": "cosmowarp:block/hyper_drive_cyan_charging",
+      "y": 270
+    },
+    "exit=false,facing=west,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_violet_cooldown",
+      "y": 270
+    },
+    "exit=true,facing=west,phase=cooldown": {
+      "model": "cosmowarp:block/hyper_drive_cyan_cooldown",
+      "y": 270
+    }
+  }
+}

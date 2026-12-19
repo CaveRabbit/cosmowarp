@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "cosmowarp:block/hyper_drive_top",
+    "bottom": "cosmowarp:block/hyper_drive_bottom",
+    "side": "cosmowarp:block/hyper_drive_side",
+    "front": "cosmowarp:block/hyper_drive_front",
+    "particle": "cosmowarp:block/hyper_drive_side"
+  }
+}
