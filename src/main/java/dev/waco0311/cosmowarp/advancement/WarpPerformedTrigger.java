@@ -11,7 +11,7 @@ import java.util.Optional;
 
 /**
  * Fires when a Warp Drive actually completes a jump (i.e. right where
- * dev.egg.SubLevelWarper.WarpSubLevel() is called, not when the button is pressed
+ * dev.egg.dimensionalsable.SubLevelWarper.warpConnectedSubLevels() is called, not when the button is pressed
  * or the charge-up starts). If multiple players are aboard the physicalized
  * structure, call {@link #trigger(ServerPlayer, boolean)} once per player.
  */

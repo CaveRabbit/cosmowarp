@@ -65,13 +65,13 @@ public final class SafeWarp {
 
     public static void warp(ServerSubLevel subLevel, ServerLevel destLevel, Vector3d destPos) {
         if (!Config.RESEAT_RIDERS.get()) {
-            dev.egg.SubLevelWarper.WarpSubLevel(subLevel, destLevel, destPos);
+            dev.egg.dimensionalsable.SubLevelWarper.warpConnectedSubLevels(subLevel, destLevel, destPos);
             return;
         }
 
         List<Ride> rides = captureRides(subLevel.getLevel());
 
-        dev.egg.SubLevelWarper.WarpSubLevel(subLevel, destLevel, destPos);
+        dev.egg.dimensionalsable.SubLevelWarper.warpConnectedSubLevels(subLevel, destLevel, destPos);
 
         // Where did each seat end up? Remember it, but don't touch the player yet.
         for (Ride ride : rides) {

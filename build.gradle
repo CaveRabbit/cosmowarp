@@ -176,9 +176,9 @@ dependencies {
         version { prefer("1.6.0") }
     }
 
-    // Dimensional Sableのdev.egg.SubLevelWarperクラス取得用。Cosmonautics同梱版と同一クラスなので
+    // Dimensional Sableのdev.egg.dimensionalsable.SubLevelWarperクラス取得用。Cosmonautics同梱版と同一クラスなので
     // 実行時はCosmonauticsが提供、こちらはコンパイル時の型解決だけに使う
-    compileOnly("maven.modrinth:Iq9c4mLa:LrkdIDoN")
+    compileOnly("maven.modrinth:Iq9c4mLa:qU6WVBqC")
 
     // Create: Cosmonautics (Deep Space API for the Hyper Drive -- see compat/cosmonautics/DeepSpaceBridge).
     // Compile-time only; at runtime the installed Cosmonautics provides it. This is the release jar
